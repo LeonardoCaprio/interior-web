@@ -1,11 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import type { Hero } from "@/lib/content/types";
 
 export function Hero(props: Hero) {
   const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const imgY = useTransform(scrollY, [0, 500], [0, 40]);
+  const headline = `${props.title.join(" ")} ${props.highlight}`;
+  const words = headline.split(" ");
 
   const fadeUp = (delay: number) =>
     reduce
@@ -25,19 +29,39 @@ export function Hero(props: Hero) {
         >
           {props.eyebrow}
         </motion.p>
-        <motion.h1
-          {...fadeUp(0.1)}
-          className="mt-4 font-display text-5xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl"
-        >
-          {props.title.join(" ")} <span className="text-accent">{props.highlight}</span>
-        </motion.h1>
+        <h1 className="mt-4 font-display text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl">
+          {words.map((word, i) => {
+            const isHighlight = word === props.highlight;
+            return (
+              <motion.span
+                key={`${word}-${i}`}
+                className={
+                  isHighlight ? "mr-2 inline-block text-accent" : "mr-2 inline-block"
+                }
+                {...(reduce
+                  ? {}
+                  : {
+                      initial: { opacity: 0, y: 32 },
+                      animate: { opacity: 1, y: 0 },
+                      transition: {
+                        duration: 0.6,
+                        delay: 0.1 + i * 0.09,
+                        ease: [0.16, 1, 0.3, 1],
+                      },
+                    })}
+              >
+                {word}
+              </motion.span>
+            );
+          })}
+        </h1>
         <motion.p
-          {...fadeUp(0.2)}
-          className="mt-5 max-w-md text-base leading-relaxed text-muted"
+          {...fadeUp(0.35)}
+          className="mt-5 max-w-lg text-base leading-relaxed text-muted"
         >
           {props.intro}
         </motion.p>
-        <motion.div {...fadeUp(0.3)} className="mt-8 flex flex-wrap gap-3">
+        <motion.div {...fadeUp(0.45)} className="mt-8 flex flex-wrap gap-3">
           <a
             href="#konsultasi"
             className="rounded-full bg-accent px-6 py-3 text-sm font-semibold text-white transition-transform active:scale-[0.98]"
@@ -54,6 +78,7 @@ export function Hero(props: Hero) {
       </div>
 
       <motion.div
+        style={reduce ? undefined : { y: imgY }}
         {...(reduce
           ? {}
           : {

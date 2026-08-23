@@ -2,23 +2,25 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
-import { Syne, Outfit } from "next/font/google";
+import { Archivo, Plus_Jakarta_Sans } from "next/font/google";
+import { MotionConfig } from "framer-motion";
 import { routing } from "@/i18n/routing";
 import { getPageData } from "@/lib/content/getPageData";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { ScrollProgress } from "@/components/scroll-progress";
 
-const syne = Syne({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-syne",
-  weight: ["700", "800"],
+  variable: "--font-archivo",
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
-const outfit = Outfit({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-outfit",
-  weight: ["400", "500", "600"],
+  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -89,17 +91,20 @@ export default async function LocaleLayout({
   };
 
   return (
-    <html lang={locale} className={`${syne.variable} ${outfit.variable}`}>
+    <html lang={locale} className={`${archivo.variable} ${jakarta.variable}`}>
       <body>
-        <NextIntlClientProvider messages={messages}>
-          <Header brand={data.brand} nav={data.nav} ctaLabel={data.hero.ctaLabel} />
-          {children}
-          <Footer
-            brand={data.brand}
-            note={data.footer.note}
-            copyright={data.footer.copyright}
-          />
-        </NextIntlClientProvider>
+        <MotionConfig reducedMotion="user">
+          <NextIntlClientProvider messages={messages}>
+            <ScrollProgress />
+            <Header brand={data.brand} nav={data.nav} ctaLabel={data.hero.ctaLabel} />
+            {children}
+            <Footer
+              brand={data.brand}
+              note={data.footer.note}
+              copyright={data.footer.copyright}
+            />
+          </NextIntlClientProvider>
+        </MotionConfig>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

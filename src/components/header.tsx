@@ -25,7 +25,7 @@ export function Header({
     <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="flex items-baseline gap-2">
-          <span className="font-display text-lg font-extrabold tracking-tight">
+          <span className="font-display text-lg font-bold tracking-tight">
             {brand.name}
           </span>
           <span className="hidden text-xs uppercase tracking-widest text-muted sm:block">

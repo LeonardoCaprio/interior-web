@@ -3,7 +3,7 @@ import { Link } from "@/i18n/navigation";
 export default function NotFound() {
   return (
     <div className="mx-auto flex min-h-[60dvh] max-w-7xl flex-col items-center justify-center px-4 text-center">
-      <p className="font-display text-6xl font-extrabold tracking-tight">404</p>
+      <p className="font-display text-6xl font-bold tracking-tight">404</p>
       <p className="mt-3 text-muted">Halaman tidak ditemukan.</p>
       <Link
         href="/"

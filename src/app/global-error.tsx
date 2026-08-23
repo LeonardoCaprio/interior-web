@@ -6,7 +6,7 @@ export default function GlobalError() {
       <body>
         <div className="flex min-h-screen items-center justify-center bg-paper px-4 text-center">
           <div>
-            <p className="font-display text-3xl font-extrabold">Ada yang salah.</p>
+            <p className="font-display text-3xl font-bold">Ada yang salah.</p>
             <button
               type="button"
               onClick={() => window.location.reload()}

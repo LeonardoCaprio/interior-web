@@ -84,6 +84,8 @@ export const site: LandingPage = {
     filterAll: "All",
     filterResidential: "Homes",
     filterCommercial: "Business",
+    detailLabel: "Project details",
+    processLabel: "Build process",
     projects: [
       {
         title: "Rumah Asri",
@@ -91,12 +93,30 @@ export const site: LandingPage = {
         categoryKey: "residential",
         location: "Panam Housing, Pekanbaru",
         year: "2025",
+        duration: "3 months",
+        scope: "Design + full renovation",
+        about:
+          "A 120 m2 family home reworked from a dark layout into a bright living space. Focus on the family room and kitchen: walls opened up, wood materials reused, and daylight guided in until late afternoon.",
         image: {
           src: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80",
           width: 1200,
           height: 850,
           alt: "Family room with neutral sofa and wooden table",
         },
+        gallery: [
+          {
+            src: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80",
+            alt: "Demolition and rebuilding of the family room walls",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=900&q=80",
+            alt: "Mid-stage wall and ceiling installation",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=900&q=80",
+            alt: "Furniture and lighting finishing before handover",
+          },
+        ],
       },
       {
         title: "Titik Koma Cafe",
@@ -104,12 +124,30 @@ export const site: LandingPage = {
         categoryKey: "commercial",
         location: "Jl. Jenderal Sudirman, Pekanbaru",
         year: "2024",
+        duration: "6 weeks",
+        scope: "Commercial interior build-out",
+        about:
+          "An 80 m2 cafe build-out with a two-month opening target. The bar and kitchen are designed for fast workflow, while the seating area feels warm with local wood and soft lighting.",
         image: {
           src: "https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=1200&q=80",
           width: 1200,
           height: 850,
           alt: "Cafe interior with wooden chairs and pendant lights",
         },
+        gallery: [
+          {
+            src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
+            alt: "Partition framing and bar area under construction",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80",
+            alt: "Mid-stage cabinet and bar counter installation",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1559925393-8be0ec4767c8?auto=format&fit=crop&w=900&q=80",
+            alt: "Cafe ready to operate with seating arranged",
+          },
+        ],
       },
       {
         title: "Senja Apartment",
@@ -117,12 +155,30 @@ export const site: LandingPage = {
         categoryKey: "residential",
         location: "Sudirman District, Pekanbaru",
         year: "2024",
+        duration: "5 weeks",
+        scope: "Design + light renovation",
+        about:
+          "A 54 m2 apartment unit on a tight budget. Renovation focused on the bedroom and workspace: neutral colors, built-in storage, and layered lighting to make the small unit feel larger.",
         image: {
           src: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80",
           width: 1200,
           height: 850,
           alt: "Modern bedroom in neutral tones with soft textures",
         },
+        gallery: [
+          {
+            src: "https://images.unsplash.com/photo-1513467535987-fd81bc7d62f8?auto=format&fit=crop&w=900&q=80",
+            alt: "Wall demolition and workspace cleanup",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1581858726788-75bc0f6a952d?auto=format&fit=crop&w=900&q=80",
+            alt: "Mid-stage built-in wardrobe installation",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80",
+            alt: "Finished bedroom with warm lighting",
+          },
+        ],
       },
       {
         title: "Sehat Mulia Clinic",
@@ -130,12 +186,30 @@ export const site: LandingPage = {
         categoryKey: "commercial",
         location: "Jl. Tuanku Tambusai, Pekanbaru",
         year: "2025",
+        duration: "4 months",
+        scope: "Full build-out",
+        about:
+          "A 220 m2 two-story clinic. The waiting and practice rooms are designed clean and calm, with a clear patient flow from registration to the doctor's room. Materials chosen for easy cleaning and durability.",
         image: {
           src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
           width: 1200,
           height: 850,
           alt: "Modern workspace with tidy desks and chairs",
         },
+        gallery: [
+          {
+            src: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=900&q=80",
+            alt: "Second floor structure and partitions under construction",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=80",
+            alt: "Mid-stage ceiling and electrical installation",
+          },
+          {
+            src: "https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80",
+            alt: "Finished practice room with desk and bright lighting",
+          },
+        ],
       },
     ],
   },

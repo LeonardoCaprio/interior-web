@@ -46,13 +46,22 @@ export interface ServiceItem {
   points: string[];
 }
 
+export interface ProjectImage {
+  src: string;
+  alt: string;
+}
+
 export interface Project {
   title: string;
   category: string;
   categoryKey: "residential" | "commercial";
   location: string;
   year: string;
+  duration: string;
+  scope: string;
+  about: string;
   image: ImageData;
+  gallery: ProjectImage[];
 }
 
 export interface ProcessStep {
@@ -91,6 +100,8 @@ export interface LandingPage {
     filterAll: string;
     filterResidential: string;
     filterCommercial: string;
+    detailLabel: string;
+    processLabel: string;
     projects: Project[];
   };
   process: { label: string; title: string[]; highlight: string; steps: ProcessStep[] };

@@ -19,7 +19,7 @@ export function Why({
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
           {label}
         </p>
-        <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+        <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">
           {title.join(" ")} <span className="text-accent">{highlight}</span>
         </h2>
         <MeasureLine className="mt-5 max-w-xs" />
@@ -32,7 +32,7 @@ export function Why({
             delay={i * 0.05}
             className="grid gap-4 border-t border-line py-6 md:grid-cols-12 md:items-baseline"
           >
-            <span className="font-display text-sm font-extrabold text-accent md:col-span-1">
+            <span className="font-display text-sm font-bold text-accent md:col-span-1">
               {item.number}
             </span>
             <h3 className="font-display text-xl font-bold tracking-tight md:col-span-3">

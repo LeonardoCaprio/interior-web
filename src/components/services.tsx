@@ -19,7 +19,7 @@ export function Services({
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-paper/60">
             {label}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">
             {title.join(" ")} <span className="text-accent-soft">{highlight}</span>
           </h2>
         </Reveal>

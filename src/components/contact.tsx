@@ -54,7 +54,7 @@ export function Contact({
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-paper/60">
             {label}
           </p>
-          <h2 className="mt-3 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-tight sm:text-5xl">
             {title.join(" ")} <span className="text-accent-soft">{highlight}</span>
           </h2>
           <p className="mt-5 max-w-md leading-relaxed text-paper/70">{body}</p>

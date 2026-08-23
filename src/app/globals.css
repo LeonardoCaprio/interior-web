@@ -20,8 +20,8 @@
   --color-accent-soft: var(--accent-soft);
   --color-line: var(--line);
   --color-muted: var(--muted);
-  --font-display: var(--font-syne);
-  --font-body: var(--font-outfit);
+  --font-display: var(--font-archivo);
+  --font-body: var(--font-jakarta);
 }
 
 html {
@@ -32,7 +32,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 a {

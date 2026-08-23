@@ -20,7 +20,7 @@ export function Testimonials({
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
           {label}
         </p>
-        <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight sm:text-5xl">
+        <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">
           {title.join(" ")} <span className="text-accent">{highlight}</span>
         </h2>
       </Reveal>

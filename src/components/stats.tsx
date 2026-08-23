@@ -1,5 +1,50 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { useInView, useMotionValue, useSpring, useReducedMotion } from "framer-motion";
 import type { Stat } from "@/lib/content/types";
 import { Reveal } from "./motion-reveal";
+
+function StatValue({ value }: { value: string }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.6 });
+  const reduce = useReducedMotion();
+  const numeric = /^\d+$/.test(value);
+  const target = numeric ? parseInt(value, 10) : 0;
+
+  const mv = useMotionValue(0);
+  const spring = useSpring(mv, { stiffness: 60, damping: 15 });
+
+  useEffect(() => {
+    if (inView && numeric && !reduce) {
+      mv.set(target);
+    } else if (numeric) {
+      mv.set(target);
+    }
+  }, [inView, numeric, reduce, target, mv]);
+
+  useEffect(() => {
+    if (!numeric) return;
+    const unsub = spring.on("change", (v) => {
+      if (ref.current) ref.current.textContent = String(Math.round(v));
+    });
+    return unsub;
+  }, [spring, numeric]);
+
+  if (!numeric) {
+    return (
+      <span ref={ref} className="font-display text-5xl font-bold tracking-tight">
+        {value}
+      </span>
+    );
+  }
+
+  return (
+    <span ref={ref} className="font-display text-5xl font-bold tracking-tight">
+      {reduce ? target : 0}
+    </span>
+  );
+}
 
 export function Stats({ items }: { items: Stat[] }) {
   return (
@@ -7,9 +52,7 @@ export function Stats({ items }: { items: Stat[] }) {
       <div className="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-line px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-6">
         {items.map((stat, i) => (
           <Reveal key={stat.label} delay={i * 0.08} className="py-8 text-center">
-            <p className="font-display text-5xl font-extrabold tracking-tight">
-              {stat.value}
-            </p>
+            <StatValue value={stat.value} />
             <p className="mt-2 text-sm text-muted">{stat.label}</p>
           </Reveal>
         ))}
