@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "cta": "Free Consultation"
+  },
+  "locale": {
+    "label": "Language",
+    "id": "Indonesia",
+    "en": "English"
+  },
+  "consult": {
+    "name": "Name",
+    "type": "Project type (home / business)",
+    "area": "Estimated area (m2)",
+    "message": "Tell us what you need",
+    "submit": "Send via WhatsApp",
+    "error": "Please complete all fields.",
+    "success": "Opening WhatsApp..."
+  }
+}

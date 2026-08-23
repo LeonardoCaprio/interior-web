@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #edefe9;
+  --ink: #171d18;
+  --forest: #1f3a2c;
+  --moss: #55705c;
+  --accent: #9e5518;
+  --accent-soft: #e9a45b;
+  --line: #cdd2c8;
+  --muted: #5b645c;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-forest: var(--forest);
+  --color-moss: var(--moss);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --font-display: var(--font-syne);
+  --font-body: var(--font-outfit);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  background: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Measure line - signature element. Garis ukur presisi di bawah judul section. */
+.measure-line {
+  position: relative;
+  height: 3px;
+  background: var(--ink);
+  border-radius: 999px;
+}
+
+.measure-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent 0,
+    transparent 10px,
+    var(--paper) 10px,
+    var(--paper) 14px
+  );
+  opacity: 0.9;
+}
+
+@keyframes measure-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.measure-animate {
+  transform-origin: left;
+  animation: measure-draw 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .measure-animate {
+    animation: none;
+  }
+}

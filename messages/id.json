@@ -1,0 +1,19 @@
+{
+  "nav": {
+    "cta": "Konsultasi Gratis"
+  },
+  "locale": {
+    "label": "Bahasa",
+    "id": "Indonesia",
+    "en": "English"
+  },
+  "consult": {
+    "name": "Nama",
+    "type": "Tipe proyek (rumah / usaha)",
+    "area": "Perkiraan luas (m2)",
+    "message": "Ceritakan kebutuhan Anda",
+    "submit": "Kirim via WhatsApp",
+    "error": "Mohon lengkapi semua kolom.",
+    "success": "Membuka WhatsApp..."
+  }
+}
