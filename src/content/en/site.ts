@@ -18,9 +18,9 @@ export const site: LandingPage = {
     title: ["Precision", "you can"],
     highlight: "see.",
     intro:
-      "We design and build interiors for homes and businesses in Pekanbaru with clean results, clear timelines, and transparent pricing.",
-    ctaLabel: "Free Consultation",
-    secondaryLabel: "See Our Work",
+      "Interior design, renovation, and contracting for homes and businesses in Pekanbaru, with scope, budget, and timelines discussed from the start.",
+    ctaLabel: "Discuss Your Project",
+    secondaryLabel: "See Project Results",
     image: {
       src: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80",
       width: 1200,
@@ -33,25 +33,70 @@ export const site: LandingPage = {
     { value: "2", label: "Types: home & business" },
     { value: "Riau", label: "Service area" },
   ],
+  trust: {
+    label: "A clearer way to build",
+    items: [
+      {
+        title: "Budget before work",
+        body: "Scope and costs are discussed before execution.",
+      },
+      {
+        title: "Regular progress",
+        body: "Work progress is reported throughout the project.",
+      },
+      {
+        title: "Workmanship warranty",
+        body: "Warranty terms are written into the contract.",
+      },
+      { title: "Based in Pekanbaru", body: "Serving Pekanbaru and surrounding areas." },
+    ],
+  },
+  featured: {
+    label: "Project study",
+    title: ["From a dark layout", "to a more"],
+    highlight: "open home.",
+    processLabel: "During the build",
+    resultLabel: "Final result",
+    detailLabel: "Read the project story",
+  },
+  audiences: {
+    label: "Your needs",
+    title: ["Different spaces", "need the right"],
+    highlight: "approach.",
+    items: [
+      {
+        title: "For homes",
+        body: "Renovation and interiors shaped around family routines, storage needs, and budget.",
+        points: ["Kitchens & wet areas", "Bedrooms & living rooms", "Full renovation"],
+        href: "/layanan/renovasi-pekanbaru",
+      },
+      {
+        title: "For businesses",
+        body: "Commercial spaces planned around workflow, customer experience, and opening targets.",
+        points: ["Cafes & shops", "Offices & clinics", "Interior build-out"],
+        href: "/layanan/kontraktor-interior-pekanbaru",
+      },
+    ],
+  },
   why: {
-    label: "Why us",
-    title: ["Three reasons", "to choose"],
-    highlight: "us.",
+    label: "Project certainty",
+    title: ["Clearer from", "the"],
+    highlight: "start.",
     items: [
       {
         number: "01",
-        title: "Clean results",
-        body: "Finishing is held to detail until handover. No rough corners.",
+        title: "Scope & budget",
+        body: "The work scope and itemized costs are agreed before the team begins.",
       },
       {
         number: "02",
-        title: "Current design",
-        body: "Layout and materials follow trends, fitted to your needs, not a template.",
+        title: "Schedule & progress",
+        body: "Work stages are made clear and project progress is reported regularly.",
       },
       {
         number: "03",
-        title: "Transparent pricing",
-        body: "The budget breakdown is itemized before we start. No surprise costs.",
+        title: "Handover & warranty",
+        body: "The final result is checked together and warranty terms are written in the contract.",
       },
     ],
   },
@@ -61,16 +106,19 @@ export const site: LandingPage = {
     highlight: "do for you.",
     items: [
       {
+        slug: "desain-interior-pekanbaru",
         title: "Interior Design",
         body: "Concept, layout, material selection, and 3D visualization before execution.",
         points: ["Concept & moodboard", "Layout & 3D views", "Materials & furniture"],
       },
       {
+        slug: "renovasi-pekanbaru",
         title: "Renovation",
         body: "Rework old spaces into new. Clean demolition, careful rebuild.",
         points: ["Residential", "Offices & shops", "Wet areas: kitchen, bath"],
       },
       {
+        slug: "kontraktor-interior-pekanbaru",
         title: "Build & Contracting",
         body: "From ground up to handover. One team, one point of responsibility.",
         points: ["Budget & schedule", "In-house crew", "Workmanship warranty"],
@@ -88,6 +136,7 @@ export const site: LandingPage = {
     processLabel: "Build process",
     projects: [
       {
+        slug: "rumah-asri",
         title: "Rumah Asri",
         category: "Homes",
         categoryKey: "residential",
@@ -119,6 +168,7 @@ export const site: LandingPage = {
         ],
       },
       {
+        slug: "kafe-titik-koma",
         title: "Titik Koma Cafe",
         category: "Business",
         categoryKey: "commercial",
@@ -150,6 +200,7 @@ export const site: LandingPage = {
         ],
       },
       {
+        slug: "apartemen-senja",
         title: "Senja Apartment",
         category: "Homes",
         categoryKey: "residential",
@@ -181,6 +232,7 @@ export const site: LandingPage = {
         ],
       },
       {
+        slug: "klinik-sehat-mulia",
         title: "Sehat Mulia Clinic",
         category: "Business",
         categoryKey: "commercial",
@@ -225,16 +277,21 @@ export const site: LandingPage = {
       },
       {
         number: "02",
+        title: "Site survey",
+        body: "We inspect the space, take measurements, and document technical requirements.",
+      },
+      {
+        number: "03",
         title: "Design & budget",
         body: "Layout, visualization, and itemized costs. Everything clear before we start.",
       },
       {
-        number: "03",
+        number: "04",
         title: "Execution",
         body: "Built by our in-house crew. Progress reported to you regularly.",
       },
       {
-        number: "04",
+        number: "05",
         title: "Handover",
         body: "Final walkthrough together. Workmanship warranty follows after.",
       },
@@ -278,6 +335,10 @@ export const site: LandingPage = {
         a: "Light renovation around 2-4 weeks, full builds 2-4 months depending on scale. The schedule is agreed before we start.",
       },
       {
+        q: "How do payments work?",
+        a: "Payment stages follow progress and are agreed in the contract. The terms are provided with the budget before work begins.",
+      },
+      {
         q: "Which areas do you serve?",
         a: "Pekanbaru and surrounding areas. Larger projects outside the area can be discussed first.",
       },
@@ -301,12 +362,30 @@ export const site: LandingPage = {
     highlight: "conversation.",
     body: "Tell us about your project. We reply on WhatsApp with honest answers and the next step.",
     fields: [
-      { id: "nama", label: "Name" },
-      { id: "tipe", label: "Project type (home / business)" },
-      { id: "luas", label: "Estimated area (m2)" },
-      { id: "pesan", label: "Tell us what you need" },
+      { id: "nama", label: "Name", type: "text", required: true },
+      {
+        id: "tipe",
+        label: "Project type",
+        type: "choice",
+        required: true,
+        placeholder: "Select project type",
+        options: [
+          { value: "home", label: "Home" },
+          { value: "business", label: "Business" },
+          { value: "other", label: "Other" },
+        ],
+      },
+      {
+        id: "luas",
+        label: "Estimated area",
+        type: "number",
+        suffix: "m²",
+      },
+      { id: "pesan", label: "Tell us what you need", type: "textarea" },
     ],
-    submitLabel: "Send via WhatsApp",
+    submitLabel: "Start a WhatsApp Conversation",
+    helperText: "Not sure about the area or budget yet? Fill in what you already know.",
+    requiredError: "Please complete this field.",
     whatsapp: "6281234567890",
     address: "Pekanbaru, Riau",
     hours: "Mon - Sat, 08.00 - 17.00",

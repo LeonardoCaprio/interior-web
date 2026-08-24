@@ -1,4 +1,6 @@
 import type { ServiceItem } from "@/lib/content/types";
+import { IconArrowUpRight as ArrowUpRight } from "@tabler/icons-react";
+import { Link } from "@/i18n/navigation";
 import { Reveal } from "./motion-reveal";
 
 export function Services({
@@ -13,38 +15,48 @@ export function Services({
   items: ServiceItem[];
 }) {
   return (
-    <section id="layanan" className="bg-forest text-paper">
+    <section id="layanan" className="border-b border-line bg-surface">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-24">
-        <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-paper/60">
+        <Reveal className="max-w-4xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
             {label}
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-5xl">
-            {title.join(" ")} <span className="text-accent-soft">{highlight}</span>
+          <h2 className="mt-3 font-display text-4xl font-bold tracking-[-0.035em] sm:text-5xl">
+            {title.join(" ")} <span className="text-accent">{highlight}</span>
           </h2>
         </Reveal>
 
-        <div className="mt-10 space-y-6">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-3">
           {items.map((item, i) => (
             <Reveal
               key={item.title}
               delay={i * 0.05}
-              className="grid gap-4 border-t border-paper/20 pt-6 md:grid-cols-12 md:items-baseline"
+              className="flex h-full flex-col bg-paper p-6 sm:p-8"
             >
-              <h3 className="font-display text-xl font-bold tracking-tight md:col-span-3">
+              <span className="font-display text-sm font-bold text-accent">
+                0{i + 1}
+              </span>
+              <h3 className="mt-8 font-display text-2xl font-bold tracking-tight">
                 {item.title}
               </h3>
-              <p className="max-w-xl text-paper/70 md:col-span-4">{item.body}</p>
-              <ul className="flex flex-wrap gap-2 md:col-span-5 md:justify-end">
+              <p className="mt-3 leading-relaxed text-muted">{item.body}</p>
+              <ul className="mt-6 space-y-2 text-sm">
                 {item.points.map((point) => (
                   <li
                     key={point}
-                    className="rounded-full border border-paper/30 px-3 py-1 text-xs text-paper/80"
+                    className="flex items-center gap-2 border-t border-line pt-2"
                   >
+                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />{" "}
                     {point}
                   </li>
                 ))}
               </ul>
+              <Link
+                href={`/layanan/${item.slug}`}
+                className="mt-8 inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-accent hover:text-ink"
+              >
+                {item.title} <ArrowUpRight size={16} aria-hidden />
+              </Link>
             </Reveal>
           ))}
         </div>

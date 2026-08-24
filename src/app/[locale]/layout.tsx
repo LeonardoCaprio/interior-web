@@ -47,14 +47,26 @@ export async function generateMetadata({
       languages: {
         id: "/id",
         en: "/en",
+        "x-default": "/id",
       },
     },
     openGraph: {
       title: data.seo.title,
       description: data.seo.description,
       type: "website",
+      url: `/${locale}`,
+      siteName: data.brand.name,
       locale: locale === "id" ? "id_ID" : "en_US",
+      alternateLocale: locale === "id" ? ["en_US"] : ["id_ID"],
+      images: [{ url: "/opengraph-image", width: 1200, height: 630 }],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: data.seo.title,
+      description: data.seo.description,
+      images: ["/opengraph-image"],
+    },
+    icons: { icon: "/icon.svg" },
   };
 }
 
@@ -77,8 +89,10 @@ export default async function LocaleLayout({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "GeneralContractor",
+    "@id": `${data.siteUrl}/#business`,
     name: data.brand.name,
     description: data.seo.description,
+    image: `${data.siteUrl}/opengraph-image`,
     areaServed: "Pekanbaru, Riau",
     address: {
       "@type": "PostalAddress",
@@ -88,6 +102,25 @@ export default async function LocaleLayout({
     },
     url: data.siteUrl,
     telephone: `+${data.whatsapp}`,
+    contactPoint: {
+      "@type": "ContactPoint",
+      telephone: `+${data.whatsapp}`,
+      contactType: "customer service",
+      areaServed: "ID",
+      availableLanguage: ["id", "en"],
+    },
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: locale === "id" ? "Layanan interior" : "Interior services",
+      itemListElement: data.services.items.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.body,
+        },
+      })),
+    },
   };
 
   return (
@@ -102,6 +135,10 @@ export default async function LocaleLayout({
               brand={data.brand}
               note={data.footer.note}
               copyright={data.footer.copyright}
+              services={data.services.items}
+              projects={data.work.projects}
+              whatsapp={data.whatsapp}
+              locale={locale}
             />
           </NextIntlClientProvider>
         </MotionConfig>

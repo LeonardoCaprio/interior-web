@@ -3,7 +3,11 @@
 import { useState } from "react";
 import { useLocale } from "next-intl";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
-import { List, X, CaretDown } from "@phosphor-icons/react";
+import {
+  IconChevronDown as CaretDown,
+  IconMenu2 as List,
+  IconX as X,
+} from "@tabler/icons-react";
 import type { Brand, NavLink } from "@/lib/content/types";
 
 export function Header({
@@ -20,6 +24,7 @@ export function Header({
   const locale = useLocale();
   const pathname = usePathname();
   const router = useRouter();
+  const sectionHref = (href: string) => (pathname === "/" ? href : `/${locale}${href}`);
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur">
@@ -28,16 +33,16 @@ export function Header({
           <span className="font-display text-lg font-bold tracking-tight">
             {brand.name}
           </span>
-          <span className="hidden text-xs uppercase tracking-widest text-muted sm:block">
+          <span className="hidden text-xs uppercase tracking-widest text-muted xl:block">
             {brand.tagline}
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
           {nav.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={sectionHref(item.href)}
               className="text-sm font-medium text-ink transition-colors hover:text-accent"
             >
               {item.label}
@@ -50,9 +55,10 @@ export function Header({
             <button
               type="button"
               onClick={() => setLangOpen((v) => !v)}
-              className="flex h-9 items-center gap-1 rounded-full border border-line px-3 text-xs font-semibold uppercase tracking-wide hover:border-ink"
+              className="flex h-11 items-center gap-1 rounded-full border border-line px-3 text-xs font-semibold uppercase tracking-wide transition-colors hover:border-ink"
               aria-expanded={langOpen}
               aria-haspopup="listbox"
+              aria-label={locale === "id" ? "Pilih bahasa" : "Choose language"}
             >
               {locale === "id" ? "ID" : "EN"}
               <CaretDown size={12} aria-hidden />
@@ -60,7 +66,7 @@ export function Header({
             {langOpen && (
               <div
                 role="listbox"
-                className="absolute right-0 top-11 min-w-28 overflow-hidden rounded-lg border border-line bg-white shadow-sm"
+                className="absolute right-0 top-12 min-w-32 overflow-hidden rounded-lg border border-line bg-surface shadow-sm"
               >
                 {[
                   { code: "id", label: "Indonesia" },
@@ -75,7 +81,7 @@ export function Header({
                       router.replace(pathname, { locale: l.code as "id" | "en" });
                       setLangOpen(false);
                     }}
-                    className="block w-full px-4 py-2 text-left text-sm hover:bg-paper"
+                    className="block min-h-11 w-full px-4 py-2 text-left text-sm hover:bg-paper"
                   >
                     {l.label}
                   </button>
@@ -85,7 +91,7 @@ export function Header({
           </div>
 
           <a
-            href="#konsultasi"
+            href={sectionHref("#konsultasi")}
             className="hidden rounded-full bg-accent px-4 py-2.5 text-sm font-semibold text-white transition-transform active:scale-[0.98] sm:block"
           >
             {ctaLabel}
@@ -94,7 +100,7 @@ export function Header({
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="flex h-10 w-10 items-center justify-center rounded-lg border border-line md:hidden"
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-line lg:hidden"
             aria-label={open ? "Tutup menu" : "Buka menu"}
             aria-expanded={open}
           >
@@ -105,21 +111,21 @@ export function Header({
 
       {open && (
         <nav
-          className="border-t border-line bg-paper px-4 pb-6 pt-2 md:hidden"
+          className="border-t border-line bg-paper px-4 pb-6 pt-2 lg:hidden"
           aria-label="Mobile"
         >
           {nav.map((item) => (
             <a
               key={item.href}
-              href={item.href}
+              href={sectionHref(item.href)}
               onClick={() => setOpen(false)}
-              className="block border-b border-line py-3 text-base font-medium"
+              className="flex min-h-12 items-center border-b border-line py-3 text-base font-medium"
             >
               {item.label}
             </a>
           ))}
           <a
-            href="#konsultasi"
+            href={sectionHref("#konsultasi")}
             onClick={() => setOpen(false)}
             className="mt-4 block rounded-full bg-accent px-4 py-3 text-center text-sm font-semibold text-white"
           >

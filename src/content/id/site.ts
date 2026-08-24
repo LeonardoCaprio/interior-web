@@ -18,9 +18,9 @@ export const site: LandingPage = {
     title: ["Presisi", "itu"],
     highlight: "terlihat.",
     intro:
-      "Kami merancang dan membangun interior rumah dan usaha di Pekanbaru dengan hasil rapi, jadwal jelas, dan biaya transparan.",
-    ctaLabel: "Konsultasi Gratis",
-    secondaryLabel: "Lihat Portofolio",
+      "Desain interior, renovasi, dan kontraktor rumah maupun usaha di Pekanbaru dengan scope, RAB, dan jadwal yang dibicarakan sejak awal.",
+    ctaLabel: "Konsultasikan Proyek",
+    secondaryLabel: "Lihat Hasil Proyek",
     image: {
       src: "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=80",
       width: 1200,
@@ -33,25 +33,70 @@ export const site: LandingPage = {
     { value: "2", label: "Tipe: rumah & usaha" },
     { value: "Riau", label: "Area layanan" },
   ],
+  trust: {
+    label: "Cara kerja yang lebih jelas",
+    items: [
+      {
+        title: "RAB sebelum mulai",
+        body: "Scope dan biaya dibicarakan sebelum eksekusi.",
+      },
+      {
+        title: "Progres rutin",
+        body: "Perkembangan pekerjaan dilaporkan selama proyek.",
+      },
+      {
+        title: "Garansi pengerjaan",
+        body: "Rincian garansi ditetapkan di dalam kontrak.",
+      },
+      { title: "Berbasis Pekanbaru", body: "Melayani Pekanbaru dan area sekitarnya." },
+    ],
+  },
+  featured: {
+    label: "Studi proyek",
+    title: ["Dari ruang gelap", "menjadi lebih"],
+    highlight: "terbuka.",
+    processLabel: "Saat proses",
+    resultLabel: "Hasil akhir",
+    detailLabel: "Lihat cerita proyek",
+  },
+  audiences: {
+    label: "Kebutuhan Anda",
+    title: ["Ruang yang berbeda", "butuh pendekatan"],
+    highlight: "yang tepat.",
+    items: [
+      {
+        title: "Untuk rumah",
+        body: "Renovasi dan interior yang mengikuti ritme keluarga, kebutuhan penyimpanan, serta budget.",
+        points: ["Dapur & area basah", "Kamar & ruang keluarga", "Renovasi menyeluruh"],
+        href: "/layanan/renovasi-pekanbaru",
+      },
+      {
+        title: "Untuk usaha",
+        body: "Ruang komersial yang mempertimbangkan alur kerja, pengalaman pelanggan, dan target buka.",
+        points: ["Kafe & toko", "Kantor & klinik", "Build-out interior"],
+        href: "/layanan/kontraktor-interior-pekanbaru",
+      },
+    ],
+  },
   why: {
-    label: "Kenapa kami",
-    title: ["Tiga alasan", "memilih"],
-    highlight: "kami.",
+    label: "Kepastian proyek",
+    title: ["Lebih jelas", "sejak"],
+    highlight: "awal.",
     items: [
       {
         number: "01",
-        title: "Hasil rapi",
-        body: "Finishing dijaga detail sampai serah terima. Tidak ada sudut asal jadi.",
+        title: "Scope & RAB",
+        body: "Lingkup pekerjaan dan rincian biaya disepakati sebelum tim mulai bekerja.",
       },
       {
         number: "02",
-        title: "Desain kekinian",
-        body: "Layout dan material mengikuti tren, disesuaikan kebutuhan Anda, bukan template.",
+        title: "Jadwal & progres",
+        body: "Tahapan kerja dibuat jelas dan perkembangan proyek dilaporkan secara rutin.",
       },
       {
         number: "03",
-        title: "Biaya transparan",
-        body: "RAB dirinci sebelum mulai. Tidak ada biaya yang muncul di tengah jalan.",
+        title: "Serah terima & garansi",
+        body: "Hasil akhir diperiksa bersama dan ketentuan garansi dicatat dalam kontrak.",
       },
     ],
   },
@@ -61,16 +106,19 @@ export const site: LandingPage = {
     highlight: "untuk Anda.",
     items: [
       {
+        slug: "desain-interior-pekanbaru",
         title: "Desain Interior",
         body: "Konsep, layout, pemilihan material, dan visualisasi 3D sebelum eksekusi.",
         points: ["Konsep & moodboard", "Layout & visual 3D", "Material & furnitur"],
       },
       {
+        slug: "renovasi-pekanbaru",
         title: "Renovasi",
         body: "Perombakan ruang lama jadi baru. Pembongkaran rapi, pembangunan ulang.",
         points: ["Rumah tinggal", "Kantor & toko", "Area basah: dapur, kamar mandi"],
       },
       {
+        slug: "kontraktor-interior-pekanbaru",
         title: "Build & Kontraktor",
         body: "Pembangunan dari nol sampai serah terima. Satu tim, satu penanggung jawab.",
         points: ["RAB & jadwal", "Mandor & tukang tetap", "Garansi pengerjaan"],
@@ -88,6 +136,7 @@ export const site: LandingPage = {
     processLabel: "Proses pembangunan",
     projects: [
       {
+        slug: "rumah-asri",
         title: "Rumah Asri",
         category: "Rumah",
         categoryKey: "residential",
@@ -119,6 +168,7 @@ export const site: LandingPage = {
         ],
       },
       {
+        slug: "kafe-titik-koma",
         title: "Kafe Titik Koma",
         category: "Usaha",
         categoryKey: "commercial",
@@ -150,6 +200,7 @@ export const site: LandingPage = {
         ],
       },
       {
+        slug: "apartemen-senja",
         title: "Apartemen Senja",
         category: "Rumah",
         categoryKey: "residential",
@@ -181,6 +232,7 @@ export const site: LandingPage = {
         ],
       },
       {
+        slug: "klinik-sehat-mulia",
         title: "Klinik Sehat Mulia",
         category: "Usaha",
         categoryKey: "commercial",
@@ -225,16 +277,21 @@ export const site: LandingPage = {
       },
       {
         number: "02",
+        title: "Survey",
+        body: "Kami melihat kondisi ruang, mengukur area, dan mencatat kebutuhan teknis.",
+      },
+      {
+        number: "03",
         title: "Desain & RAB",
         body: "Layout, visualisasi, dan rincian biaya. Semua jelas sebelum mulai.",
       },
       {
-        number: "03",
+        number: "04",
         title: "Eksekusi",
         body: "Pembangunan oleh tim tetap. Progres dilaporkan rutin ke Anda.",
       },
       {
-        number: "04",
+        number: "05",
         title: "Serah terima",
         body: "Pemeriksaan akhir bersama. Garansi pengerjaan menyusul setelahnya.",
       },
@@ -279,6 +336,10 @@ export const site: LandingPage = {
         a: "Renovasi ringan sekitar 2-4 minggu, build penuh 2-4 bulan tergantung skala. Jadwal disepakati sebelum mulai.",
       },
       {
+        q: "Bagaimana sistem pembayarannya?",
+        a: "Tahapan pembayaran mengikuti progres dan disepakati di kontrak. Rincian termin diberikan bersama RAB sebelum pengerjaan.",
+      },
+      {
         q: "Area mana saja yang dilayani?",
         a: "Pekanbaru dan sekitarnya. Proyek besar di luar area bisa didiskusikan lebih dulu.",
       },
@@ -302,12 +363,31 @@ export const site: LandingPage = {
     highlight: "gratis.",
     body: "Ceritakan proyek Anda. Kami balas lewat WhatsApp dengan jawaban jujur dan langkah berikutnya.",
     fields: [
-      { id: "nama", label: "Nama" },
-      { id: "tipe", label: "Tipe proyek (rumah / usaha)" },
-      { id: "luas", label: "Perkiraan luas (m2)" },
-      { id: "pesan", label: "Ceritakan kebutuhan Anda" },
+      { id: "nama", label: "Nama", type: "text", required: true },
+      {
+        id: "tipe",
+        label: "Tipe proyek",
+        type: "choice",
+        required: true,
+        placeholder: "Pilih tipe proyek",
+        options: [
+          { value: "rumah", label: "Rumah" },
+          { value: "usaha", label: "Usaha" },
+          { value: "lainnya", label: "Lainnya" },
+        ],
+      },
+      {
+        id: "luas",
+        label: "Perkiraan luas",
+        type: "number",
+        suffix: "m²",
+      },
+      { id: "pesan", label: "Ceritakan kebutuhan Anda", type: "textarea" },
     ],
-    submitLabel: "Kirim via WhatsApp",
+    submitLabel: "Mulai Percakapan di WhatsApp",
+    helperText:
+      "Belum tahu luas atau budget? Tidak masalah. Isi yang sudah Anda ketahui.",
+    requiredError: "Mohon isi kolom ini.",
     whatsapp: "6281234567890",
     address: "Pekanbaru, Riau",
     hours: "Senin - Sabtu, 08.00 - 17.00",

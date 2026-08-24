@@ -41,6 +41,7 @@ export interface WhyItem {
 }
 
 export interface ServiceItem {
+  slug: string;
   title: string;
   body: string;
   points: string[];
@@ -52,6 +53,7 @@ export interface ProjectImage {
 }
 
 export interface Project {
+  slug: string;
   title: string;
   category: string;
   categoryKey: "residential" | "commercial";
@@ -84,6 +86,23 @@ export interface FaqItem {
 export interface ContactField {
   id: string;
   label: string;
+  type: "text" | "choice" | "number" | "textarea";
+  required?: boolean;
+  placeholder?: string;
+  suffix?: string;
+  options?: { value: string; label: string }[];
+}
+
+export interface TrustItem {
+  title: string;
+  body: string;
+}
+
+export interface AudienceItem {
+  title: string;
+  body: string;
+  points: string[];
+  href: string;
 }
 
 export interface LandingPage {
@@ -91,6 +110,21 @@ export interface LandingPage {
   nav: NavLink[];
   hero: Hero;
   stats: Stat[];
+  trust: { label: string; items: TrustItem[] };
+  featured: {
+    label: string;
+    title: string[];
+    highlight: string;
+    processLabel: string;
+    resultLabel: string;
+    detailLabel: string;
+  };
+  audiences: {
+    label: string;
+    title: string[];
+    highlight: string;
+    items: AudienceItem[];
+  };
   why: { label: string; title: string[]; highlight: string; items: WhyItem[] };
   services: { label: string; title: string[]; highlight: string; items: ServiceItem[] };
   work: {
@@ -119,6 +153,8 @@ export interface LandingPage {
     body: string;
     fields: ContactField[];
     submitLabel: string;
+    helperText: string;
+    requiredError: string;
     whatsapp: string;
     address: string;
     hours: string;
